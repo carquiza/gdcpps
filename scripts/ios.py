@@ -87,20 +87,45 @@ def _run(cmd: list[str], cwd: Path | None = None) -> None:
 # --- template ---------------------------------------------------------------------------------
 
 
+# Godot's Apple embedded Xcode template (iOS and visionOS share it in 4.7).
+TEMPLATE_PBXPROJ = Path("godot_apple_embedded.xcodeproj") / "project.pbxproj"
+TEMPLATE_PLIST = Path("godot_apple_embedded") / "godot_apple_embedded-Info.plist"
+
+
 def _strip_moltenvk(pbxproj: Path) -> None:
-    # The stock template links MoltenVK.xcframework; a Metal-only build has none to link.
+    # The stock template links MoltenVK.xcframework (4.7: through `$moltenvk_*` lines the export
+    # fills in); a Metal-only build has none to link.
     lines = pbxproj.read_text(encoding="utf-8").splitlines(keepends=True)
-    kept = [line for line in lines if "MoltenVK.xcframework" not in line]
+    kept = [line for line in lines if "MoltenVK.xcframework" not in line and "$moltenvk_" not in line]
     pbxproj.write_text("".join(kept), encoding="utf-8")
+
+
+_SCENE_CONFIGURATIONS = re.compile(
+    r"[ \t]*<key>UISceneConfigurations</key>\s*<dict>\s*"
+    r"<key>UIWindowSceneSessionRoleApplication</key>\s*<array>.*?</array>\s*</dict>[ \t]*\n?",
+    re.DOTALL,
+)
+
+
+def drop_scene_configurations(text: str) -> str:
+    """The Info.plist text without its `UISceneConfigurations` entry.
+
+    Godot 4.7.2's template names a "Default Configuration" scene without a delegate. Its app is
+    a SwiftUI `App`; with that entry iOS 27 connects no scene, so the app stays black after the
+    launch screen. Without it the engine starts (gdrss e083f04, checked on iOS 27.2.1).
+    """
+    return _SCENE_CONFIGURATIONS.sub("", text, count=1)
 
 
 def build_template(godot_dir: Path, library: Path, destination: Path) -> Path:
     """Godot's Xcode template with the release library in place, zipped as an export template."""
     with tempfile.TemporaryDirectory() as temp:
         app_dir = Path(temp) / "ios_xcode"
-        shutil.copytree(godot_dir / "misc" / "dist" / "ios_xcode", app_dir)
+        shutil.copytree(godot_dir / "misc" / "dist" / "apple_embedded_xcode", app_dir)
         shutil.copy2(library, app_dir / "libgodot.ios.release.xcframework" / "ios-arm64" / "libgodot.a")
-        _strip_moltenvk(app_dir / "godot_ios.xcodeproj" / "project.pbxproj")
+        _strip_moltenvk(app_dir / TEMPLATE_PBXPROJ)
+        plist = app_dir / TEMPLATE_PLIST
+        plist.write_text(drop_scene_configurations(plist.read_text(encoding="utf-8")), encoding="utf-8")
         archive = shutil.make_archive(str(destination / "godot_ios"), "zip", root_dir=app_dir)
     return Path(archive)
 

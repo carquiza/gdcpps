@@ -78,11 +78,17 @@ def _with_git_safe_dirs(env: dict[str, str] | None, *paths: Path) -> dict[str, s
     return merged
 
 
+def _godot_cpp_api() -> str:
+    """The Godot API that godot-cpp builds for (versions.json `godot_cpp.api`)."""
+    path = Path(__file__).resolve().parents[1] / "versions.json"
+    return str(json.loads(path.read_text(encoding="utf-8"))["godot_cpp"]["api"])
+
+
 def _gdextension_text(module_name: str) -> str:
     return f"""[configuration]
 
 entry_symbol = "{module_name}_library_init"
-compatibility_minimum = "4.5"
+compatibility_minimum = "{_godot_cpp_api()}"
 
 [libraries]
 
@@ -438,7 +444,7 @@ build_include_dirs = {_python_path_list(build_extensions["include_dirs"])}
 build_source_globs = {_python_path_list(build_extensions["source_globs"])}
 build_defines = {_python_string_list(build_extensions["defines"])}
 
-env = SConscript(os.path.join(godot_cpp_dir, "SConstruct"))
+env = SConscript(os.path.join(godot_cpp_dir, "SConstruct"), {{"api_version": "{_godot_cpp_api()}"}})
 env.Append(CPPPATH=[os.path.join(game_dir, "include"), game_dir] + build_include_dirs)
 env.Append(CPPDEFINES=["{upper_name}_GDEXTENSION"] + build_defines)
 {flag_block}

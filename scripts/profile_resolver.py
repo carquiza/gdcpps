@@ -57,14 +57,20 @@ FEATURE_FLAG_MAP = {
             "module_godot_physics_2d_enabled": "no",
         },
     },
+    # GridMap and CSG go with 3D physics: in Godot 4.7.2 neither builds without it (grid_map.cpp
+    # reads a guarded field; csg_shape.cpp defines its autosmooth functions inside the guard).
     "physics_3d": {
         "enable": {
             "disable_physics_3d": "no",
             "module_godot_physics_3d_enabled": "yes",
+            "module_gridmap_enabled": "yes",
+            "module_csg_enabled": "yes",
         },
         "disable": {
             "disable_physics_3d": "yes",
             "module_godot_physics_3d_enabled": "no",
+            "module_gridmap_enabled": "no",
+            "module_csg_enabled": "no",
         },
     },
     "navigation_2d": {

@@ -1,12 +1,13 @@
 {
   "godot": {
-    "version": "4.5.1",
-    "ref": "4.5.1-stable",
+    "version": "4.7.2",
+    "ref": "4.7.2-stable",
     "url": "https://github.com/godotengine/godot.git"
   },
   "godot_cpp": {
-    "version": "4.5",
-    "ref": "4.5",
+    "version": "10.0.0",
+    "ref": "10.0.0-stable",
+    "api": "4.7",
     "url": "https://github.com/godotengine/godot-cpp.git"
   }
 }

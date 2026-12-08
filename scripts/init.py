@@ -110,11 +110,17 @@ transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0
 """
 
 
+def _godot_cpp_api() -> str:
+    """The Godot API that godot-cpp builds for (versions.json `godot_cpp.api`)."""
+    path = Path(__file__).resolve().parents[1] / "versions.json"
+    return str(json.loads(path.read_text(encoding="utf-8"))["godot_cpp"]["api"])
+
+
 def _gdextension_text(module_name: str) -> str:
     return f"""[configuration]
 
 entry_symbol = "{module_name}_library_init"
-compatibility_minimum = "4.5"
+compatibility_minimum = "{_godot_cpp_api()}"
 
 [libraries]
 
