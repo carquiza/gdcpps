@@ -26,7 +26,7 @@ Roadmap and phase checklist: `TODO.md`.
 - 2026-12-08: **Godot 4.7.2 and godot-cpp 10.0.0 (API 4.7)** (#55). versions.json, docs, schema
   and example; debug builds pass `api_version` 4.7 to godot-cpp; `compatibility_minimum` reads
   versions.json; iOS uses the `apple_embedded_xcode` template without its UIScene
-  configuration (gdrss e083f04); GridMap and CSG go off with `physics_3d`. Gates: 82 Python
+  configuration (gdrss e083f04); GridMap and CSG go off with `physics_3d`. Gates: 81 Python
   tests; the example, citypocalypse and LockstepWorld build and load headless in
   4.7.2; asset-flip builds. Needs Python 3.10+ (`Path.write_text(newline=)`): this Mac's `.venv` is Python 3.12.
   Not run: release (engine), iOS, Android and Web builds.
