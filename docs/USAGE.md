@@ -235,7 +235,7 @@ A generated project will contain a manifest similar to this:
 ```yaml
 project:
   name: mygame
-  godot_version: 4.7.2
+  godot_version: "4.8"
   module_name: mygame
 
 profiles:

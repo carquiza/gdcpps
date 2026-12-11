@@ -31,7 +31,7 @@ def _manifest_text(project_name: str, godot_version: str) -> str:
     return f"""project:
   name: {project_name}
   module_name: {project_name}
-  godot_version: {godot_version}
+  godot_version: "{godot_version}"
 
 profiles:
   base: desktop-default
@@ -78,7 +78,7 @@ def _project_godot_text(project_name: str, godot_version: str) -> str:
 config/name="{project_name}"
 config/auto_accept_quit=true
 run/main_scene="res://main.tscn"
-config/features=PackedStringArray("{godot_version.rsplit('.', 1)[0]}")
+config/features=PackedStringArray("{'.'.join(godot_version.split('.')[:2])}")
 
 [display]
 

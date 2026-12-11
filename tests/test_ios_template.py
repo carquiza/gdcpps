@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import ios
 
 # The end of Godot 4.7.2's misc/dist/apple_embedded_xcode/godot_apple_embedded/godot_apple_embedded-Info.plist.
-TEMPLATE_END = """\t$plist_launch_screen_name
+TEMPLATE_END_4_7 = """\t$plist_launch_screen_name
 \t<key>CADisableMinimumFrameDurationOnPhone</key><true/>
 \t<key>UIApplicationSceneManifest</key>
 \t<dict>
@@ -29,7 +29,7 @@ TEMPLATE_END = """\t$plist_launch_screen_name
 </plist>
 """
 
-EXPECTED_END = """\t$plist_launch_screen_name
+EXPECTED_END_4_7 = """\t$plist_launch_screen_name
 \t<key>CADisableMinimumFrameDurationOnPhone</key><true/>
 \t<key>UIApplicationSceneManifest</key>
 \t<dict>
@@ -39,10 +39,51 @@ EXPECTED_END = """\t$plist_launch_screen_name
 </plist>
 """
 
+# The same end in Godot 4.8: export placeholders, one of them inside the scene entry.
+TEMPLATE_END = """\t$plist_launch_screen_name
+\t<key>CADisableMinimumFrameDurationOnPhone</key><true/>
+\t<key>UIApplicationSceneManifest</key>
+\t<dict>
+\t\t$application_scene_manifest_default_session_role
+\t\t<key>UIApplicationSupportsMultipleScenes</key>$application_supports_multiple_scenes
+\t\t<key>UISceneConfigurations</key>
+\t\t<dict>
+\t\t\t<key>UIWindowSceneSessionRoleApplication</key>
+\t\t\t<array>
+\t\t\t\t<dict>
+\t\t\t\t\t<key>UISceneConfigurationName</key>
+\t\t\t\t\t<string>Default Configuration</string>
+\t\t\t\t</dict>
+\t\t\t</array>
+\t\t\t$application_scene_manifest_immersive_configuration
+\t\t</dict>
+\t</dict>
+    $hand_tracking_usage_description
+    $accessory_tracking_usage_description
+</dict>
+</plist>
+"""
+
+EXPECTED_END = """\t$plist_launch_screen_name
+\t<key>CADisableMinimumFrameDurationOnPhone</key><true/>
+\t<key>UIApplicationSceneManifest</key>
+\t<dict>
+\t\t$application_scene_manifest_default_session_role
+\t\t<key>UIApplicationSupportsMultipleScenes</key>$application_supports_multiple_scenes
+\t</dict>
+    $hand_tracking_usage_description
+    $accessory_tracking_usage_description
+</dict>
+</plist>
+"""
+
 
 class SceneConfigurationTest(unittest.TestCase):
     def test_scene_configurations_are_dropped_and_the_manifest_kept(self):
         self.assertEqual(ios.drop_scene_configurations(TEMPLATE_END), EXPECTED_END)
+
+    def test_the_4_7_template_end_is_handled_too(self):
+        self.assertEqual(ios.drop_scene_configurations(TEMPLATE_END_4_7), EXPECTED_END_4_7)
 
     def test_a_plist_without_them_is_unchanged(self):
         self.assertEqual(ios.drop_scene_configurations(EXPECTED_END), EXPECTED_END)

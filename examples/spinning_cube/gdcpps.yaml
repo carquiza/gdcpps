@@ -1,7 +1,7 @@
 project:
   name: spinning_cube
   module_name: spinning_cube
-  godot_version: 4.7.2
+  godot_version: "4.8"
 
 profiles:
   base: desktop-default

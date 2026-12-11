@@ -1,7 +1,7 @@
 project:
   name: samplegame
   module_name: samplegame
-  godot_version: 4.7.2
+  godot_version: "4.8"
 
 build:
   cpp_standard: c++20

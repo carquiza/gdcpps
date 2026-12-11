@@ -120,7 +120,7 @@ A generated project will contain a manifest file. The initial expected fields ar
 ```yaml
 project:
   name: mygame
-  godot_version: 4.7.2
+  godot_version: "4.8"
   module_name: mygame
 
 debug:

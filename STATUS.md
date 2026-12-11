@@ -1,6 +1,6 @@
 # STATUS
 
-**Updated:** 2026-12-08 · **Phase:** maintenance (build/run for client projects) · **Health:** One open defect in `run`
+**Updated:** 2026-12-11 · **Phase:** maintenance (build/run for client projects) · **Health:** One open defect in `run`
 
 ## Now / Next
 1. **Fix: `gdcpps run debug` forwards game arguments as Godot engine flags.** Found running
@@ -23,6 +23,11 @@ Roadmap and phase checklist: `TODO.md`.
 
 ## Recently done
 
+- 2026-12-11: **Godot 4.8** (user). versions.json, docs, schema and example on 4.8; godot-cpp stays
+  10.0.0 with the 4.7 API (its 4.8 API is on master only, untagged; Godot 4.8 loads 4.7
+  extensions). `init` wrote the feature tag "4" for "4.8"; the iOS Info.plist edit matches 4.8's
+  template (same fix as gdrss). 81 of 82 tests pass (`test_pack`: #80). The example, asset-flip,
+  LockstepWorld and citypocalypse build and start headless on 4.8; golf-tools `just verify` passes.
 - 2026-12-08: **Godot 4.7.2 and godot-cpp 10.0.0 (API 4.7)** (#55). versions.json, docs, schema
   and example; debug builds pass `api_version` 4.7 to godot-cpp; `compatibility_minimum` reads
   versions.json; iOS uses the `apple_embedded_xcode` template without its UIScene

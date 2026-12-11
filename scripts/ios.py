@@ -87,13 +87,13 @@ def _run(cmd: list[str], cwd: Path | None = None) -> None:
 # --- template ---------------------------------------------------------------------------------
 
 
-# Godot's Apple embedded Xcode template (iOS and visionOS share it in 4.7).
+# Godot's Apple embedded Xcode template (iOS and visionOS share it since 4.7).
 TEMPLATE_PBXPROJ = Path("godot_apple_embedded.xcodeproj") / "project.pbxproj"
 TEMPLATE_PLIST = Path("godot_apple_embedded") / "godot_apple_embedded-Info.plist"
 
 
 def _strip_moltenvk(pbxproj: Path) -> None:
-    # The stock template links MoltenVK.xcframework (4.7: through `$moltenvk_*` lines the export
+    # The stock template links MoltenVK.xcframework (4.7 and 4.8: through `$moltenvk_*` lines the export
     # fills in); a Metal-only build has none to link.
     lines = pbxproj.read_text(encoding="utf-8").splitlines(keepends=True)
     kept = [line for line in lines if "MoltenVK.xcframework" not in line and "$moltenvk_" not in line]
@@ -102,7 +102,8 @@ def _strip_moltenvk(pbxproj: Path) -> None:
 
 _SCENE_CONFIGURATIONS = re.compile(
     r"[ \t]*<key>UISceneConfigurations</key>\s*<dict>\s*"
-    r"<key>UIWindowSceneSessionRoleApplication</key>\s*<array>.*?</array>\s*</dict>[ \t]*\n?",
+    r"<key>UIWindowSceneSessionRoleApplication</key>\s*<array>.*?</array>\s*"
+    r"(?:\$application_scene_manifest_immersive_configuration\s*)?</dict>[ \t]*\n?",
     re.DOTALL,
 )
 
@@ -110,9 +111,10 @@ _SCENE_CONFIGURATIONS = re.compile(
 def drop_scene_configurations(text: str) -> str:
     """The Info.plist text without its `UISceneConfigurations` entry.
 
-    Godot 4.7.2's template names a "Default Configuration" scene without a delegate. Its app is
+    Godot's template (4.7.2 and 4.8) names a "Default Configuration" scene without a delegate. Its app is
     a SwiftUI `App`; with that entry iOS 27 connects no scene, so the app stays black after the
-    launch screen. Without it the engine starts (gdrss e083f04, checked on iOS 27.2.1).
+    launch screen. Without it the engine starts (gdrss e083f04, checked on iOS 27.2.1). 4.8 puts
+    its visionOS immersive scene placeholder inside the same entry; it goes with it.
     """
     return _SCENE_CONFIGURATIONS.sub("", text, count=1)
 
