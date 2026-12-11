@@ -23,6 +23,8 @@ Roadmap and phase checklist: `TODO.md`.
 
 ## Recently done
 
+- 2026-12-11: **Godot 4.8 engine builds** need Python 3.10+ and `zstandard` (docs/USAGE.md; this
+  Mac's `.venv` has it; the Windows launcher's `D:\Source\AIResearch\venv` still needs it).
 - 2026-12-11: **Godot 4.8** (user). versions.json, docs, schema and example on 4.8; godot-cpp stays
   10.0.0 with the 4.7 API (its 4.8 API is on master only, untagged; Godot 4.8 loads 4.7
   extensions). `init` wrote the feature tag "4" for "4.8"; the iOS Info.plist edit matches 4.8's

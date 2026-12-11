@@ -15,6 +15,9 @@ You can invoke the CLI through the repo-local launchers:
 
 Both wrappers call `scripts/gdcpps.py`. The Windows launcher prefers `D:\Source\AIResearch\venv\Scripts\python.exe`, then local `.\.venv` or `.\venv`.
 
+The Python needs 3.10 or newer, with PyYAML, SCons and, for Godot 4.8 engine builds before
+Python 3.14, `zstandard` (Godot compresses its GDExtension interface dump with it).
+
 ### Create a Project
 
 ```text
